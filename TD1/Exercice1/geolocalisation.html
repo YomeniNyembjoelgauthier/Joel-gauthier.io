@@ -3,64 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ma position géographique</title>
+    <title>TD1 - Géolocalisation</title>
+    <link rel="stylesheet" href="geolocalisation.css">
 </head>
 <body>
 
-    <h1>Ma position actuelle</h1>
+    <a href="../../index.html">Retour</a>
 
-    <button onclick="getPosition()">Obtenir ma position</button>
-    
+    <h1>Géolocalisation</h1>
+    <p id="statut">Recherche de ma position actuelle</p>
 
-    <p id="latitude"></p>
-    <p id="longitude"></p>
-    <p id="precision"></p>
-    <p id="erreur"></p>
+    <section>
+        <h2>getCurrentPosition()</h2>
+        <ul>
+            <li>Ma longitude <span id="current-lon">-</span></li>
+            <li>Ma latitude <span id="current-lat">-</span></li>
+            <li>Mon altitude <span id="current-alt">-</span></li>
+            <li>Ma précision <span id="current-precision">-</span></li>
+            <li>vitesse <span id="current-vitesse">-</span></li>
+            <li>Date <span id="current-date">-</span></li>
+        </ul>
+    </section>
 
-    <script>
-        var options = {
-            enableHighAccuracy: true,
-            timeout: 5000,
-            maximumAge: 0,
-        };
+    <section>
+        <h2>watchPosition()</h2>
+        <ul>
+            <li>Ma longitude <span id="watch-lon">-</span></li>
+            <li>Ma latitude <span id="watch-lat">-</span></li>
+            <li>Mon altitude <span id="watch-alt">-</span></li>
+            <li>Ma précision <span id="watch-precision">-</span></li>
+            <li>Ma vitesse <span id="watch-vitesse">-</span></li>
+            <li>Date <span id="watch-date">-</span></li>
+        </ul>
+    </section>
 
-        function success(pos) {
-            var crd = pos.coords;
-
-            console.log("Votre position actuelle est :");
-            console.log(`Latitude : ${crd.latitude}`);
-            console.log(`Longitude : ${crd.longitude}`);
-            console.log(`La précision est de ${crd.accuracy} mètres.`);
-
-            document.getElementById("latitude").textContent =
-                "Latitude : " + crd.latitude;
-
-            document.getElementById("longitude").textContent =
-                "Longitude : " + crd.longitude;
-
-            document.getElementById("precision").textContent =
-                "Précision : " + crd.accuracy + " mètres";
-        }
-
-        function error(err) {
-            console.warn(`ERREUR (${err.code}): ${err.message}`);
-
-            document.getElementById("erreur").textContent =
-                "Erreur : " + err.message;
-        }
-
-        function getPosition() {
-            if ("geolocation" in navigator) {
-                navigator.geolocation.getCurrentPosition(
-                    success,
-                    error,
-                    options
-                );
-            } else {
-                alert("La géolocalisation n'est pas prise en charge.");
-            }
-        }
-    </script>
-
+    <script src="geolocalisation.js"></script>
 </body>
 </html>
+
