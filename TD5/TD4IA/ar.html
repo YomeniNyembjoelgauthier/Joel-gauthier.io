@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>TD4 - Réalité augmentée géolocalisée avec IA</title>
+  <link rel="stylesheet" href="ar.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <!-- ml5.js : modèle MobileNet de classification d'images -->
+  <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+</head>
+<body>
+  <video id="video" playsinline autoplay muted></video>
+  <div id="info">Appuie sur « Démarrer » pour activer la caméra, le GPS et la boussole.</div>
+  <div id="aiInfo">IA : en attente du démarrage</div>
+  <button id="start" type="button">Démarrer</button>
+  <script type="module" src="ar.js"></script>
+</body>
+</html>
